@@ -6,7 +6,7 @@ import StartupFAQ from "@/components/StartupFAQ";
 
 export default function Home() {
   return (
-    <div>
+    <main className="vault">
       <Banner />
 
       <TrendingIdeas />
@@ -16,6 +16,6 @@ export default function Home() {
       <FounderTestimonials />
 
       <StartupFAQ />
-    </div>
+    </main>
   );
 }

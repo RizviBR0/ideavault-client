@@ -53,3 +53,128 @@
   --border: #2a2a45;
   --shadow: rgba(0, 0, 0, 0.3);
 }
+
+@custom-variant dark (&:where(.dark, .dark *));
+.vault {
+  --ink: #201e39;
+  --sky: #dcf1ff;
+  background: var(--bg-secondary);
+  color: var(--ink);
+}
+.dark .vault {
+  --ink: #f4efff;
+  --sky: #212341;
+  --bg-card: #282843;
+}
+.vault h1,
+.vault h2 {
+  font-weight: 850;
+  letter-spacing: -0.048em;
+  line-height: 1.06;
+}
+.vault h2 {
+  font-size: clamp(1.85rem, 4vw, 3rem);
+}
+.vault .idea h2 {
+  font-size: 1.3rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.vault p {
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+.ink-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 24px;
+  border-radius: 99px;
+  background: #ffdc58;
+  color: #201e39;
+  box-shadow: 0 5px 16px #edaa2026;
+  font-weight: 800;
+  cursor: pointer;
+}
+.ink-button:hover {
+  background: #ffe98c;
+  box-shadow: 0 6px 18px #edaa2044;
+}
+.spread {
+  width: min(1160px, 90%);
+  margin: auto;
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+.band {
+  background: var(--sky);
+  scroll-margin-top: 80px;
+}
+#faq {
+  background: color-mix(in srgb, #a992ff 20%, var(--bg-secondary));
+}
+.idea-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+  gap: 28px;
+}
+.paper {
+  background: var(--bg-card);
+  border-radius: 24px;
+  box-shadow: 0 6px 32px rgb(36 31 81 / 9%);
+}
+.idea:hover,
+.idea:focus-within {
+  box-shadow: 0 10px 36px rgb(91 72 193 / 18%);
+}
+.idea {
+  max-width: 550px;
+}
+.quote {
+  background: #fff2bf;
+  color: #201e39;
+}
+.quote:nth-child(3n + 2) {
+  background: #e6deff;
+}
+.quote:nth-child(3n) {
+  background: #d1f6e7;
+}
+.cover {
+  background: color-mix(in srgb, var(--tint) 22%, var(--bg-card));
+}
+.dark .quote {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--tint, #ffda58) 12%, var(--bg-card));
+}
+.quote:nth-child(3n + 2) {
+  --tint: #ab94ff;
+}
+.quote:nth-child(3n) {
+  --tint: #50dfaf;
+}
+.results {
+  padding-top: 0;
+  margin-top: -42px;
+}
+
+.vault.auth {
+  --wash: #cceaff;
+  display: grid;
+  min-height: 100svh;
+  padding: 7.5rem 5% 3rem;
+  background: linear-gradient(150deg, var(--wash), var(--bg-secondary) 85%);
+}
+.auth.signup {
+  --wash: #e7dbff;
+}
+.dark .auth {
+  --wash: #102f48;
+}
+.dark .auth.signup {
+  --wash: #312249;
+}
+@media (max-width: 767px) {
+  .vault.auth {
+    padding-top: 5.5rem;
+  }
+}

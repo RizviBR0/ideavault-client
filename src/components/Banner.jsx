@@ -1,20 +1,66 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTheme } from "@/components/ThemeProvider";
 
 import slider1 from "../assets/slider1.png";
 import slider2 from "../assets/slider2.png";
 import slider3 from "../assets/slider3.png";
+import Link from "next/link";
+import plane from "@/assets/paper_plane.png";
+import star from "@/assets/star.png";
 import Image from "next/image";
+
+// Continue the strokes that reach the edges of the original PNG canvases.
+function SceneEdges({ slide }) {
+  if (slide.id === 3) return null;
+  return (
+    <svg
+      aria-hidden="true"
+      className="absolute inset-0 w-full h-full overflow-visible pointer-events-none"
+      viewBox={`0 0 ${slide.image.width} ${slide.image.height}`}
+      fill="none"
+      strokeLinecap="round"
+      strokeWidth="6"
+    >
+      {slide.id === 1 ? (
+        <>
+          <g stroke="#193ad4">
+            <path d="M3 912 C-54 940 -26 1014 -13 986 C5 948 -136 968 -108 1081 C-169 1066 -228 1127 -196 1161 Q-153 1205 -75 1172 Q-44 1203 3 1179" />
+            <path d="M3068 617 C3120 643 3110 696 3095 675 C3077 652 3199 642 3185 775 C3296 745 3333 878 3182 858 Q3130 889 3068 868" />
+          </g>
+          <path
+            fill="#39cd79"
+            d="M-231 2048 Q-200 2017 -129 2019 Q-149 1969 -79 1987 Q-71 1934 6 1949 L3067 1936 Q3150 1928 3145 1986 Q3201 1951 3216 2017 Q3280 2010 3300 2048Z"
+          />
+          <path
+            stroke="#253832"
+            d="M-231 2048 Q-200 2017 -129 2019 Q-149 1969 -79 1987 Q-71 1934 2 1949 M3070 1936 Q3150 1928 3145 1986 Q3201 1951 3216 2017 Q3280 2010 3300 2048"
+          />
+        </>
+      ) : (
+        <>
+          <path
+            stroke="#1117a2"
+            d="M3 635 Q-75 658 -62 775 C-151 721 -193 821 -165 851 C-257 854 -239 936 -121 921 Q-66 959 3 934"
+          />
+          <path
+            stroke="#e68c2d"
+            strokeDasharray="38 23"
+            d="M3065 763 Q3132 799 3179 741"
+          />
+        </>
+      )}
+    </svg>
+  );
+}
 
 const slides = [
   {
     id: 1,
-    subtitle: "YOUR IDEAS, SAFELY STORED.",
     heading: "Share & Discover\nStartup Ideas",
     description:
-      "A platform where innovators share startup ideas, explore concepts posted by others, and engage through meaningful discussions.",
+      "Explore startup ideas, share your own, and get feedback from founders and builders.",
     cta: "Explore Ideas",
     image: slider1,
     gradient:
@@ -24,11 +70,10 @@ const slides = [
   },
   {
     id: 2,
-    subtitle: "INNOVATE WITHOUT LIMITS.",
     heading: "Turn Ideas\nInto Reality",
     description:
-      "Unlock your creative potential. Brainstorm, validate, and refine your startup concepts with a community that believes in building the future.",
-    cta: "Get Started",
+      "Describe the problem you want to solve and ask the community what they’d try first.",
+    cta: "Share an Idea",
     image: slider2,
     gradient:
       "linear-gradient(180deg, #ddd0f5 0%, #e8def8 25%, #f1ecfb 55%, #f9f7fd 80%, #ffffff 100%)",
@@ -37,10 +82,9 @@ const slides = [
   },
   {
     id: 3,
-    subtitle: "STRONGER TOGETHER.",
     heading: "Build Together,\nGrow Together",
     description:
-      "Connect with like-minded entrepreneurs, share feedback, and collaborate on the next big thing. Your vault of ideas starts here.",
+      "Find founders working on problems you care about and join the discussion.",
     cta: "Join Community",
     image: slider3,
     gradient:
@@ -56,64 +100,71 @@ export default function Banner() {
 
   const activeSlide = slides[activeIndex];
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % slides.length);
-    }, 5000);
-
-    return () => clearInterval(interval);
-  }, []);
-
   return (
     <section
-      className="relative min-h-160 overflow-hidden md:min-h-190 lg:min-h-215"
+      aria-label="IdeaVault highlights"
       style={{
         background:
           theme === "dark" ? activeSlide.darkGradient : activeSlide.gradient,
       }}
+      className="text-center overflow-hidden pt-32 md:pt-28"
     >
-      <div className="relative z-10 mx-auto flex min-h-160 max-w-7xl flex-col items-center px-5 pt-16 text-center md:min-h-190 md:pt-20 lg:min-h-215 lg:pt-28">
-        <p className="mb-4 text-xs font-bold uppercase tracking-[0.28em] text-slate-800 dark:text-slate-300 md:text-sm">
-          {activeSlide.subtitle}
-        </p>
-
-        <h1 className="whitespace-pre-line text-[42px] font-semibold leading-[1.05] tracking-[-0.04em] text-[#063f49] dark:text-teal-200 md:text-6xl lg:text-7xl">
+      <div className="relative mx-auto max-w-3xl px-4 z-10">
+        <Image
+          src={plane}
+          alt=""
+          className="absolute hidden lg:block w-28 -left-24 top-12 -rotate-12"
+        />
+        <Image
+          src={star}
+          alt=""
+          className="absolute hidden lg:block w-20 -right-14 top-24 rotate-12"
+        />
+        <h1 className="whitespace-pre-line text-[clamp(2.15rem,8.8vw,4.5rem)]">
           {activeSlide.heading}
         </h1>
-
-        <p className="mt-5 max-w-xl text-sm leading-7 text-slate-700 dark:text-slate-300 md:text-base">
+        <p className="mx-auto max-w-lg mt-4 md:text-lg">
           {activeSlide.description}
         </p>
-
-        <button className="mt-8 rounded-full bg-black dark:bg-teal-600 px-7 py-3 text-sm font-semibold text-white transition hover:scale-105 hover:bg-[#063f49] dark:hover:bg-teal-500">
-          {activeSlide.cta}
-        </button>
-
-        <div className="mt-6 flex items-center gap-3">
-          {slides.map((slide, index) => (
+        <Link
+          href={["/ideas", "/add-idea", "/signup"][activeIndex]}
+          className="ink-button mt-5"
+        >
+          {activeSlide.cta} →
+        </Link>
+        <div className="flex justify-center mt-4">
+          {slides.map((item, i) => (
             <button
-              key={slide.id}
-              onClick={() => setActiveIndex(index)}
-              className={`h-2.5 rounded-full transition-all ${
-                activeIndex === index
-                  ? "w-8 bg-[#063f49] dark:bg-teal-400"
-                  : "w-2.5 bg-slate-400/60 dark:bg-slate-600/60"
-              }`}
-              aria-label={`Go to slide ${index + 1}`}
-            />
+              key={item.id}
+              aria-label={item.heading}
+              aria-pressed={activeIndex === i}
+              onClick={() => setActiveIndex(i)}
+              className="cursor-pointer px-1 py-3"
+            >
+              <span
+                className={
+                  activeIndex === i
+                    ? "block rounded-full bg-current w-7 h-2"
+                    : "block rounded-full bg-current opacity-35 size-2"
+                }
+              />
+            </button>
           ))}
         </div>
       </div>
-
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 flex justify-center">
-        <Image
-          width={800}
-          height={600}
-          src={activeSlide.image}
-          alt={activeSlide.heading.replace("\n", " ")}
-          className="w-full max-w-200 translate-y-2 object-contain px-2 transition-all duration-700 ease-in-out sm:px-6 md:translate-y-4"
-        />
+      <div className="mx-auto w-[83%] max-w-[760px] flow-root">
+        <div className="relative -mt-[16%]">
+          <SceneEdges slide={activeSlide} />
+          <Image
+            src={activeSlide.image}
+            alt=""
+            sizes="(max-width:916px) 83vw, 760px"
+            loading="eager"
+            className="relative w-full pointer-events-none"
+          />
+        </div>
       </div>
     </section>
   );
 }
+

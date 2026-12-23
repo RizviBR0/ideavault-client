@@ -1,3 +1,5 @@
+"use client";
+import IdeaArtwork, { tintFor } from "./IdeaArtwork";
 import Link from "next/link";
 import Image from "next/image";
 import { FiHeart } from "react-icons/fi";
@@ -21,7 +23,7 @@ const categoryColors = {
   Other: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300",
 };
 
-const IdeaCard = ({ idea }) => {
+const IdeaCard = ({ idea, illustrated = false }) => {
   const { _id, title, category, tags, problemStatement, likes, imageUrl } =
     idea;
 
@@ -38,29 +40,39 @@ const IdeaCard = ({ idea }) => {
   const colorClass = categoryColors[category] || categoryColors["Other"];
 
   return (
-    <div className="rounded-2xl overflow-hidden bg-white dark:bg-(--bg-card) border border-slate-200 dark:border-slate-800 transition hover:shadow-xl hover:-translate-y-1">
-      {imageUrl && (
-        <Image
-          width={400}
-          height={250}
-          className="object-cover object-center h-52 w-full"
-          alt={title}
-          src={imageUrl}
-        />
-      )}
+    <article className="paper idea flex flex-col overflow-hidden min-w-0 wrap-anywhere">
+      <div
+        className="cover relative grid place-items-center h-44 mx-3 mt-3 rounded-2xl overflow-hidden"
+        style={{ "--tint": tintFor(category) }}
+      >
+        <IdeaArtwork category={category} />
+        {!illustrated && imageUrl && (
+          <Image
+            width={400}
+            height={250}
+            className="absolute inset-0 object-cover h-full w-full opacity-0"
+            onLoad={(event) =>
+              event.currentTarget.classList.remove("opacity-0")
+            }
+            onError={(event) => event.currentTarget.classList.add("opacity-0")}
+            alt={title}
+            src={imageUrl}
+          />
+        )}
+      </div>
 
-      <div className="p-5">
+      <div className="flex flex-col items-start p-6 grow">
         <span
-          className={`inline-block rounded-md px-3 py-1 text-xs font-bold mb-3 ${colorClass}`}
+          className={`inline-block rounded-full px-3 py-1 text-xs font-bold mb-3 ${colorClass}`}
         >
           {category}
         </span>
 
-        <h2 className="text-base font-bold text-slate-900 dark:text-slate-100 leading-snug mb-1.5">
+        <h2 className="text-xl font-extrabold text-slate-900 dark:text-slate-100 leading-snug mb-1.5">
           {title}
         </h2>
 
-        <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-2 mb-4">
+        <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-2 mb-4">
           {problemStatement}
         </p>
 
@@ -69,7 +81,7 @@ const IdeaCard = ({ idea }) => {
             {tagList.slice(0, 3).map((tag) => (
               <span
                 key={tag}
-                className="rounded-full border border-slate-200 dark:border-slate-700 px-3 py-0.5 text-xs text-slate-500 dark:text-slate-400"
+                className="rounded-full bg-slate-100 dark:bg-white/5 px-3 py-0.5 text-xs text-slate-600 dark:text-slate-400"
               >
                 {tag}
               </span>
@@ -77,22 +89,19 @@ const IdeaCard = ({ idea }) => {
           </div>
         )}
 
-        <div className="flex items-center justify-between pt-2">
-          <div className="flex items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
+        <div className="flex items-center justify-between pt-2 mt-auto w-full">
+          <div className="flex items-center gap-4 text-xs text-slate-600 dark:text-slate-400">
             <span className="flex items-center gap-1">
-              <FiHeart className="text-sm" /> {likes}
+              <FiHeart className="text-lg text-pink-600" /> {likes}
             </span>
           </div>
 
-          <Link
-            href={`/ideas/${_id}`}
-            className="rounded-full border border-[#063f49] dark:border-teal-400 px-4 py-1.5 text-xs font-bold text-[#063f49] dark:text-teal-400 transition hover:bg-[#063f49] hover:text-white dark:hover:bg-teal-400 dark:hover:text-black"
-          >
-            View Idea
+          <Link href={`/ideas/${_id}`} className="font-bold hover:underline">
+            View idea ↗
           </Link>
         </div>
       </div>
-    </div>
+    </article>
   );
 };
 

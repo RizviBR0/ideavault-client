@@ -1,9 +1,11 @@
 "use client";
 
+import Image from "next/image";
+import bulb from "@/assets/bulb.png";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { FaLightbulb, FaMoon, FaSun } from "react-icons/fa";
+import { FaMoon, FaSun } from "react-icons/fa";
 import {
   FiUser,
   FiPlusSquare,
@@ -42,11 +44,11 @@ export default function Navbar() {
   const isActive = (href) => pathname === href;
 
   return (
-    <header className="fixed top-0 z-50 w-full backdrop-blur">
+    <header className="fixed top-0 z-50 w-full backdrop-blur-lg bg-white/75 dark:bg-slate-950/85">
       <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:px-8">
         <div className="flex justify-center items-center gap-12">
           <Link href="/" className="flex items-center gap-1.5">
-            <FaLightbulb className="text-xl text-(--accent-dark)" />
+            <Image src={bulb} alt="" className="w-10" />
             <span className="text-2xl font-black tracking-[-0.04em] text-(--text-primary)">
               IdeaVault
             </span>
@@ -59,7 +61,7 @@ export default function Navbar() {
                 href={link.href}
                 className={`text-sm font-semibold transition ${
                   isActive(link.href)
-                    ? "text-(--accent-dark) hover:underline"
+                    ? "text-indigo-700 dark:text-indigo-300 underline decoration-2 underline-offset-8"
                     : "text-(--text-secondary) hover:underline"
                 }`}
               >
@@ -158,13 +160,13 @@ export default function Navbar() {
             <>
               <Link
                 href="/login"
-                className="rounded-full bg-(--accent-dark) px-8 py-3 text-sm font-bold text-white transition hover:bg-black"
+                className="rounded-full bg-[#211e3c] dark:bg-indigo-600 px-8 py-3 text-sm font-bold text-white transition hover:bg-black"
               >
                 Login
               </Link>
               <Link
                 href="/signup"
-                className="rounded-full border border-(--accent-dark) px-8 py-3 text-sm font-bold text-(--accent-dark) transition hover:bg-(--accent-dark) hover:text-white"
+                className="rounded-full bg-[#ffdc58] px-8 py-3 text-sm font-bold text-[#211e3c] hover:bg-amber-300"
               >
                 Sign Up
               </Link>
@@ -316,7 +318,7 @@ export default function Navbar() {
       </nav>
 
       {openMenu && (
-        <div className="border-t border-sky-100 bg-[#eaf8ff] dark:bg-(--bg-secondary) px-5 pb-6 lg:hidden">
+        <div className="bg-[#eaf8ff] dark:bg-(--bg-secondary) px-5 pb-6 lg:hidden">
           <div className="flex flex-col gap-2">
             {links.map((link) => (
               <Link
