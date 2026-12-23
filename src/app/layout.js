@@ -10,8 +10,8 @@ const raleway = Raleway({
 });
 
 export const metadata = {
-  title: "IdeaVault - Share & Discover Startup Ideas",
-  description: "IdeaVault is a platform where innovators share startup ideas, explore concepts posted by others, and engage through comments and discussions.",
+  title: "IdeaVault - Share and discover ideas",
+  description: "Share an idea, get feedback, and explore what others are working on.",
 };
 
 export default function RootLayout({ children }) {

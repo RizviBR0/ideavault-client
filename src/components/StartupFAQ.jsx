@@ -4,7 +4,7 @@ const faqs = [
   {
     question: "What is IdeaVault?",
     answer:
-      "IdeaVault is a platform where aspiring entrepreneurs and innovators can share, discover, and collaborate on startup ideas. It provides a structured space to post concepts, receive community feedback, and refine your vision before building.",
+      "IdeaVault is a place to share ideas at any stage, ask questions, and help others improve their ideas.",
   },
   {
     question: "Is IdeaVault free to use?",
@@ -12,9 +12,9 @@ const faqs = [
       "Yes! IdeaVault is completely free for all users. You can create an account, post unlimited ideas, browse the community feed, leave comments, and interact with other founders at no cost.",
   },
   {
-    question: "How do I submit a startup idea?",
+    question: "How do I share an idea?",
     answer:
-      "After logging in, navigate to the 'Add Idea' page from the navbar. Fill in the form with your idea title, category, budget, target audience, problem statement, solution, and optional image. Hit submit and your idea goes live!",
+      "Choose ‘Share an idea’ and log in. Give your idea a title, describe it in a few sentences, then choose ‘Share idea’. You can add a cover, category, or other details now or later.",
   },
   {
     question: "Can I edit or delete my ideas after posting?",
@@ -23,13 +23,12 @@ const faqs = [
   },
   {
     question: "How does the trending section work?",
-    answer:
-      "The trending section on the home page showcases the top 6 ideas based on community engagement and likes. The more interaction your idea receives, the higher it ranks in the trending feed.",
+    answer: "Trending ideas shows the six posts with the most likes.",
   },
   {
     question: "Is my idea safe on IdeaVault?",
     answer:
-      "We take idea safety seriously. All users must be authenticated to interact with the platform. While ideas are shared publicly for feedback, IdeaVault timestamps all submissions providing a record of when your idea was first published.",
+      "Anyone can browse the ideas feed. Share only what you’re comfortable making public. You can edit or delete your posts in My Ideas.",
   },
 ];
 
@@ -43,11 +42,7 @@ export default function StartupFAQ() {
         </div>
         <div>
           {faqs.map((f) => (
-            <details
-              name="faq"
-              key={f.question}
-              className="group py-4"
-            >
+            <details name="faq" key={f.question} className="group py-4">
               <summary className="flex items-center justify-between gap-4 cursor-pointer font-bold text-lg">
                 {f.question}
                 <span aria-hidden className="group-open:rotate-45 text-2xl">

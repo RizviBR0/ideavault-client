@@ -1,7 +1,6 @@
-"use client";
-import IdeaArtwork, { tintFor } from "./IdeaArtwork";
+import IdeaMedia from "./IdeaMedia";
 import Link from "next/link";
-import Image from "next/image";
+
 import { FiHeart } from "react-icons/fi";
 
 const categoryColors = {
@@ -41,24 +40,12 @@ const IdeaCard = ({ idea, illustrated = false }) => {
 
   return (
     <article className="paper idea flex flex-col overflow-hidden min-w-0 wrap-anywhere">
-      <div
-        className="cover relative grid place-items-center h-44 mx-3 mt-3 rounded-2xl overflow-hidden"
-        style={{ "--tint": tintFor(category) }}
-      >
-        <IdeaArtwork category={category} />
-        {!illustrated && imageUrl && (
-          <Image
-            width={400}
-            height={250}
-            className="absolute inset-0 object-cover h-full w-full opacity-0"
-            onLoad={(event) =>
-              event.currentTarget.classList.remove("opacity-0")
-            }
-            onError={(event) => event.currentTarget.classList.add("opacity-0")}
-            alt={title}
-            src={imageUrl}
-          />
-        )}
+      <div className="h-44 mx-3 mt-3">
+        <IdeaMedia
+          src={illustrated ? null : imageUrl}
+          title={title}
+          category={category}
+        />
       </div>
 
       <div className="flex flex-col items-start p-6 grow">

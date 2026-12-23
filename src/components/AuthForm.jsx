@@ -84,8 +84,16 @@ function Field({
   );
 }
 
-export default function AuthForm({ signup = false, art }) {
+export default function AuthForm({ signup = false, art, destination }) {
   const router = useRouter();
+  const next =
+    typeof destination === "string" &&
+    /^\/(add-idea|my-ideas|my-interactions|ideas\/[a-f0-9]{24})$/i.test(
+      destination,
+    )
+      ? destination
+      : "/";
+  const suffix = next === "/" ? "" : "?next=" + encodeURIComponent(next);
   const [pending, setPending] = useState(false);
   async function submit(event) {
     event.preventDefault();
@@ -101,7 +109,7 @@ export default function AuthForm({ signup = false, art }) {
         toast.error(
           error.message || "Please check your details and try again.",
         );
-      else if (data) router.push("/");
+      else if (data) router.push(next);
     } catch {
       toast.error("Couldn’t connect. Please try again.");
     } finally {
@@ -125,7 +133,9 @@ export default function AuthForm({ signup = false, art }) {
           <p className="mt-2 mb-6 text-sm">
             {signup
               ? "Share your first idea and meet other builders."
-              : "Log in to revisit your ideas and conversations."}
+              : next === "/add-idea"
+                ? "Log in to share your idea."
+                : "Log in to continue to IdeaVault."}
           </p>
           <Form onSubmit={submit} className="flex flex-col gap-4">
             {signup && (
@@ -180,7 +190,12 @@ export default function AuthForm({ signup = false, art }) {
           </Form>
           <button
             type="button"
-            onClick={() => authClient.signIn.social({ provider: "google" })}
+            onClick={() =>
+              authClient.signIn.social({
+                provider: "google",
+                callbackURL: next,
+              })
+            }
             className="flex items-center justify-center gap-3 mt-3 w-full rounded-full bg-indigo-50 hover:bg-indigo-100 dark:bg-white/10 dark:hover:bg-white/15 cursor-pointer h-12 font-bold text-sm"
           >
             <FcGoogle size={21} />
@@ -189,7 +204,7 @@ export default function AuthForm({ signup = false, art }) {
           <p className="mt-6 text-center text-sm">
             {signup ? "Already have an account?" : "New to IdeaVault?"}{" "}
             <Link
-              href={signup ? "/login" : "/signup"}
+              href={(signup ? "/login" : "/signup") + suffix}
               className="font-extrabold text-indigo-700 dark:text-indigo-300 hover:underline"
             >
               {signup ? "Log in" : "Sign up"}

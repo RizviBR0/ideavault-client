@@ -32,7 +32,7 @@ export default function Navbar() {
     ? [
         { name: "Home", href: "/" },
         { name: "Ideas", href: "/ideas" },
-        { name: "Add Idea", href: "/add-idea" },
+        { name: "Share an idea", href: "/add-idea" },
         { name: "My Ideas", href: "/my-ideas" },
         { name: "My Interactions", href: "/my-interactions" },
       ]

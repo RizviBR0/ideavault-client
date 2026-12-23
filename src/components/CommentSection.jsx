@@ -1,9 +1,9 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import Image from "next/image";
+import { Avatar } from "./IdeaMedia";
 import Link from "next/link";
-import { FiUser, FiSend, FiEdit2, FiTrash2, FiX, FiCheck } from "react-icons/fi";
+import { FiSend, FiEdit2, FiTrash2, FiX, FiCheck } from "react-icons/fi";
 import { authClient } from "@/lib/auth-client";
 import toast from "react-hot-toast";
 
@@ -171,44 +171,31 @@ const CommentSection = ({ ideaId }) => {
   };
 
   return (
-    <div className="rounded-3xl bg-white dark:bg-(--bg-card) border border-slate-200 dark:border-slate-800 shadow-md overflow-hidden">
-      <div className="p-6 sm:p-8 border-b border-slate-100 dark:border-slate-800">
-        <h3 className="text-lg font-black text-[#063f49] dark:text-teal-400">
+    <div className="paper overflow-hidden">
+      <div className="p-6 sm:p-8 pb-0">
+        <h3 className="text-2xl font-extrabold">
           Discussion ({comments.length})
         </h3>
       </div>
 
       {user ? (
-        <form
-          onSubmit={handleSubmit}
-          className="p-6 sm:p-8 border-b border-slate-100 dark:border-slate-800"
-        >
+        <form onSubmit={handleSubmit} className="p-6 sm:p-8 pb-0">
           <div className="flex items-start gap-4">
-            <div className="relative w-10 h-10 rounded-full overflow-hidden bg-slate-100 dark:bg-slate-800 shrink-0">
-              {user.image ? (
-                <Image
-                  fill
-                  className="object-cover"
-                  alt={user.name}
-                  src={user.image}
-                />
-              ) : (
-                <FiUser className="absolute inset-0 m-auto text-lg text-slate-400" />
-              )}
-            </div>
+            <Avatar src={user.image} name={user.name} />
             <div className="flex-1">
               <textarea
                 value={commentText}
                 onChange={(e) => setCommentText(e.target.value)}
-                placeholder="Share your thoughts on this idea..."
+                aria-label="Comment"
+                placeholder="Ask a question or suggest an improvement…"
                 rows={3}
-                className="w-full px-4 py-3 text-sm font-semibold rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-[#063f49] dark:focus:border-teal-500 transition-all resize-none"
+                className="w-full px-4 py-3 text-sm font-semibold rounded-2xl bg-slate-50 dark:bg-slate-900  text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-indigo-400 focus:border-[#063f49] dark:focus:border-teal-500 transition-all resize-none"
               />
               <div className="flex justify-end mt-3">
                 <button
                   type="submit"
                   disabled={submitting || !commentText.trim()}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#063f49] dark:bg-teal-600 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-black disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                  className="ink-button text-sm disabled:opacity-50"
                 >
                   <FiSend className="text-sm" />
                   {submitting ? "Posting..." : "Post Comment"}
@@ -218,7 +205,7 @@ const CommentSection = ({ ideaId }) => {
           </div>
         </form>
       ) : (
-        <div className="p-6 sm:p-8 border-b border-slate-100 dark:border-slate-800 text-center">
+        <div className="p-6 sm:p-8 pb-0 text-center">
           <p className="text-sm text-slate-500 dark:text-slate-400">
             Please{" "}
             <Link
@@ -232,7 +219,7 @@ const CommentSection = ({ ideaId }) => {
         </div>
       )}
 
-      <div className="divide-y divide-slate-100 dark:divide-slate-800">
+      <div className="py-3">
         {loading ? (
           <div className="p-6 sm:p-8 space-y-6">
             {[...Array(3)].map((_, i) => (
@@ -250,18 +237,7 @@ const CommentSection = ({ ideaId }) => {
           comments.map((comment) => (
             <div key={comment._id} className="p-6 sm:p-8">
               <div className="flex items-start gap-4">
-                <div className="relative w-10 h-10 rounded-full overflow-hidden bg-slate-100 dark:bg-slate-800 shrink-0">
-                  {comment.userImage ? (
-                    <Image
-                      fill
-                      className="object-cover"
-                      alt={comment.userName}
-                      src={comment.userImage}
-                    />
-                  ) : (
-                    <FiUser className="absolute inset-0 m-auto text-lg text-slate-400" />
-                  )}
-                </div>
+                <Avatar src={comment.userImage} name={comment.userName} />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-1.5">
                     <div className="flex items-center gap-3">
@@ -272,25 +248,26 @@ const CommentSection = ({ ideaId }) => {
                         {formatTimeAgo(comment.createdAt)}
                       </span>
                     </div>
-                    {user?.id === comment.userId && editingId !== comment._id && (
-                      <div className="flex items-center gap-1">
-                        <button
-                          onClick={() => {
-                            setEditingId(comment._id);
-                            setEditText(comment.text);
-                          }}
-                          className="p-1.5 rounded-lg text-slate-400 hover:text-[#063f49] dark:hover:text-teal-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
-                        >
-                          <FiEdit2 className="text-sm" />
-                        </button>
-                        <button
-                          onClick={() => handleDelete(comment._id)}
-                          className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/20 transition cursor-pointer"
-                        >
-                          <FiTrash2 className="text-sm" />
-                        </button>
-                      </div>
-                    )}
+                    {user?.id === comment.userId &&
+                      editingId !== comment._id && (
+                        <div className="flex items-center gap-1">
+                          <button
+                            onClick={() => {
+                              setEditingId(comment._id);
+                              setEditText(comment.text);
+                            }}
+                            className="p-1.5 rounded-lg text-slate-400 hover:text-[#063f49] dark:hover:text-teal-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+                          >
+                            <FiEdit2 className="text-sm" />
+                          </button>
+                          <button
+                            onClick={() => handleDelete(comment._id)}
+                            className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/20 transition cursor-pointer"
+                          >
+                            <FiTrash2 className="text-sm" />
+                          </button>
+                        </div>
+                      )}
                   </div>
 
                   {editingId === comment._id ? (
@@ -299,7 +276,7 @@ const CommentSection = ({ ideaId }) => {
                         value={editText}
                         onChange={(e) => setEditText(e.target.value)}
                         rows={2}
-                        className="w-full px-4 py-3 text-sm font-semibold rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#063f49] dark:focus:border-teal-500 transition-all resize-none"
+                        className="w-full px-4 py-3 text-sm font-semibold rounded-2xl bg-slate-50 dark:bg-slate-900  text-slate-900 dark:text-slate-100 focus:outline-none focus:border-[#063f49] dark:focus:border-teal-500 transition-all resize-none"
                       />
                       <div className="flex items-center gap-2 mt-2">
                         <button
@@ -314,7 +291,7 @@ const CommentSection = ({ ideaId }) => {
                             setEditingId(null);
                             setEditText("");
                           }}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 dark:border-slate-800 px-4 py-1.5 text-xs font-bold text-slate-500 dark:text-slate-400 transition hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                          className="inline-flex items-center gap-1.5 rounded-full  px-4 py-1.5 text-xs font-bold text-slate-500 dark:text-slate-400 transition hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                         >
                           <FiX className="text-xs" /> Cancel
                         </button>

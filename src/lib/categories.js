@@ -1,0 +1,15 @@
+export const categories = [
+  "Tech",
+  "Health",
+  "Education",
+  "Finance",
+  "Social",
+  "E-commerce",
+  "SaaS",
+  "AI/ML",
+  "Design",
+  "Productivity",
+  "Career",
+  "Community",
+  "Other",
+];

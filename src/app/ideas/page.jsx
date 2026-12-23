@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
+import { categories } from "@/lib/categories";
 import Image from "next/image";
 import { FiSearch, FiX } from "react-icons/fi";
 import IdeaCard from "@/components/IdeaCard";
@@ -58,18 +60,6 @@ export default function IdeasPage() {
     setCategory("");
   };
 
-  const categories = [
-    "Tech",
-    "Health",
-    "Education",
-    "Finance",
-    "Social",
-    "E-commerce",
-    "SaaS",
-    "AI/ML",
-    "Other",
-  ];
-
   return (
     <main className="vault min-h-screen">
       <div className="band pt-36 pb-20 text-center px-4">
@@ -84,10 +74,13 @@ export default function IdeasPage() {
             alt=""
             className="absolute -right-16 w-16 hidden lg:block"
           />
-          <h1 className="text-4xl md:text-6xl">Explore startup ideas</h1>
+          <h1 className="text-4xl md:text-6xl">Explore ideas</h1>
           <p className="mt-4 md:text-lg">
-            Find a problem you care about and join the conversation.
+            Browse community posts or share an idea of your own.
           </p>
+          <Link className="ink-button mt-5" href="/add-idea">
+            Share an idea →
+          </Link>
         </div>
       </div>
       <div className="spread results">

@@ -58,10 +58,10 @@ function SceneEdges({ slide }) {
 const slides = [
   {
     id: 1,
-    heading: "Share & Discover\nStartup Ideas",
+    heading: "Share your ideas.\nGet feedback.",
     description:
-      "Explore startup ideas, share your own, and get feedback from founders and builders.",
-    cta: "Explore Ideas",
+      "Post a rough idea, ask for feedback, or help someone else think through theirs.",
+    cta: "Share an idea",
     image: slider1,
     gradient:
       "linear-gradient(180deg, #c9e7f4 0%, #dbeefe 25%, #eef6ff 55%, #f8fbff 80%, #ffffff 100%)",
@@ -73,7 +73,7 @@ const slides = [
     heading: "Turn Ideas\nInto Reality",
     description:
       "Describe the problem you want to solve and ask the community what they’d try first.",
-    cta: "Share an Idea",
+    cta: "Share an idea",
     image: slider2,
     gradient:
       "linear-gradient(180deg, #ddd0f5 0%, #e8def8 25%, #f1ecfb 55%, #f9f7fd 80%, #ffffff 100%)",
@@ -126,12 +126,19 @@ export default function Banner() {
         <p className="mx-auto max-w-lg mt-4 md:text-lg">
           {activeSlide.description}
         </p>
-        <Link
-          href={["/ideas", "/add-idea", "/signup"][activeIndex]}
-          className="ink-button mt-5"
-        >
-          {activeSlide.cta} →
-        </Link>
+        <div className="flex flex-wrap justify-center items-center gap-4 mt-5">
+          <Link
+            href={["/add-idea", "/add-idea", "/signup"][activeIndex]}
+            className="ink-button"
+          >
+            {activeSlide.cta} →
+          </Link>
+          {activeIndex === 0 && (
+            <Link className="font-bold hover:underline" href="/ideas">
+              Explore ideas
+            </Link>
+          )}
+        </div>
         <div className="flex justify-center mt-4">
           {slides.map((item, i) => (
             <button
@@ -167,4 +174,3 @@ export default function Banner() {
     </section>
   );
 }
-

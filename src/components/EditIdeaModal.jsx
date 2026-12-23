@@ -1,5 +1,6 @@
 "use client";
 
+import { categories } from "@/lib/categories";
 import {
   Button,
   FieldError,
@@ -83,7 +84,10 @@ export function EditIdeaModal({ idea, onSuccess }) {
               </Modal.Heading>
             </Modal.Header>
             <Modal.Body className="p-6 overflow-y-auto max-h-[80vh]">
-              <Surface variant="default" className="bg-transparent border-none p-0">
+              <Surface
+                variant="default"
+                className="bg-transparent border-none p-0"
+              >
                 <form onSubmit={onSubmit} className="space-y-6">
                   <div className="space-y-4">
                     <TextField defaultValue={title} name="title" isRequired>
@@ -115,48 +119,22 @@ export function EditIdeaModal({ idea, onSuccess }) {
                           </Select.Trigger>
                           <Select.Popover className="border border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-(--bg-card) shadow-xl overflow-hidden">
                             <ListBox className="divide-y divide-slate-100 dark:divide-slate-800">
-                              <ListBox.Item id="Tech" textValue="Tech" className="hover:bg-slate-50 dark:hover:bg-slate-800 transition font-bold px-4 py-2 cursor-pointer">
-                                Tech
-                                <ListBox.ItemIndicator />
-                              </ListBox.Item>
-                              <ListBox.Item id="Health" textValue="Health" className="hover:bg-slate-50 dark:hover:bg-slate-800 transition font-bold px-4 py-2 cursor-pointer">
-                                Health
-                                <ListBox.ItemIndicator />
-                              </ListBox.Item>
-                              <ListBox.Item id="Education" textValue="Education" className="hover:bg-slate-50 dark:hover:bg-slate-800 transition font-bold px-4 py-2 cursor-pointer">
-                                Education
-                                <ListBox.ItemIndicator />
-                              </ListBox.Item>
-                              <ListBox.Item id="Finance" textValue="Finance" className="hover:bg-slate-50 dark:hover:bg-slate-800 transition font-bold px-4 py-2 cursor-pointer">
-                                Finance
-                                <ListBox.ItemIndicator />
-                              </ListBox.Item>
-                              <ListBox.Item id="Social" textValue="Social" className="hover:bg-slate-50 dark:hover:bg-slate-800 transition font-bold px-4 py-2 cursor-pointer">
-                                Social
-                                <ListBox.ItemIndicator />
-                              </ListBox.Item>
-                              <ListBox.Item id="E-commerce" textValue="E-commerce" className="hover:bg-slate-50 dark:hover:bg-slate-800 transition font-bold px-4 py-2 cursor-pointer">
-                                E-commerce
-                                <ListBox.ItemIndicator />
-                              </ListBox.Item>
-                              <ListBox.Item id="SaaS" textValue="SaaS" className="hover:bg-slate-50 dark:hover:bg-slate-800 transition font-bold px-4 py-2 cursor-pointer">
-                                SaaS
-                                <ListBox.ItemIndicator />
-                              </ListBox.Item>
-                              <ListBox.Item id="AI/ML" textValue="AI/ML" className="hover:bg-slate-50 dark:hover:bg-slate-800 transition font-bold px-4 py-2 cursor-pointer">
-                                AI/ML
-                                <ListBox.ItemIndicator />
-                              </ListBox.Item>
-                              <ListBox.Item id="Other" textValue="Other" className="hover:bg-slate-50 dark:hover:bg-slate-800 transition font-bold px-4 py-2 cursor-pointer">
-                                Other
-                                <ListBox.ItemIndicator />
-                              </ListBox.Item>
+                              {categories.map((name) => (
+                                <ListBox.Item
+                                  key={name}
+                                  id={name}
+                                  textValue={name}
+                                >
+                                  {name}
+                                  <ListBox.ItemIndicator />
+                                </ListBox.Item>
+                              ))}
                             </ListBox>
                           </Select.Popover>
                         </Select>
                       </div>
 
-                      <TextField defaultValue={budget} name="budget" isRequired>
+                      <TextField defaultValue={budget} name="budget">
                         <Label className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
                           Budget (USD)
                         </Label>
@@ -170,7 +148,10 @@ export function EditIdeaModal({ idea, onSuccess }) {
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <TextField defaultValue={targetAudience} name="targetAudience" isRequired>
+                      <TextField
+                        defaultValue={targetAudience}
+                        name="targetAudience"
+                      >
                         <Label className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
                           Target Audience
                         </Label>
@@ -193,9 +174,13 @@ export function EditIdeaModal({ idea, onSuccess }) {
                       </TextField>
                     </div>
 
-                    <TextField defaultValue={problemStatement} name="problemStatement" isRequired>
+                    <TextField
+                      defaultValue={problemStatement}
+                      name="problemStatement"
+                      isRequired
+                    >
                       <Label className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
-                        Problem Statement
+                        Description
                       </Label>
                       <TextArea
                         placeholder="Describe the problem..."
@@ -204,9 +189,9 @@ export function EditIdeaModal({ idea, onSuccess }) {
                       <FieldError />
                     </TextField>
 
-                    <TextField defaultValue={solution} name="solution" isRequired>
+                    <TextField defaultValue={solution} name="solution">
                       <Label className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
-                        Proposed Solution
+                        Proposed solution (optional)
                       </Label>
                       <TextArea
                         placeholder="Describe the solution..."

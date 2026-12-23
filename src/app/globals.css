@@ -178,3 +178,49 @@
     padding-top: 5.5rem;
   }
 }
+
+.vault.writing {
+  min-height: 100svh;
+  padding: 8rem 5% 5rem;
+  background: linear-gradient(var(--sky), var(--bg-secondary) 46rem);
+}
+.composer label {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 750;
+  min-width: 0;
+}
+.composer :is(input, textarea, select) {
+  width: 100%;
+  min-width: 0;
+  background: #f3f5fc;
+  color: var(--ink);
+
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.6;
+  padding: 0.8rem 1rem;
+  border-radius: 1rem;
+}
+.dark .composer :is(input, textarea, select) {
+  background: #17192e;
+}
+.composer :is(input, textarea, select):focus-visible {
+  outline: 2px solid #9d83fc;
+}
+.composer textarea {
+  resize: vertical;
+}
+.composer details[open] svg {
+  transform: rotate(180deg);
+}
+.composer summary::-webkit-details-marker {
+  display: none;
+}
+.composer [role="alert"] {
+  color: #bf325b;
+}
+.dark .composer [role="alert"] {
+  color: #ff9ac0;
+}
