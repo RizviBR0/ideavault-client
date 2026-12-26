@@ -10,7 +10,7 @@
 
 > **Your ideas, safely stored.** A platform where innovators share startup ideas, explore concepts posted by others, and engage through meaningful discussions.
 
-### 🌐 Live Site: [https://ideavault-client.vercel.app](https://ideavault-client.vercel.app)
+### 🌐 Live Site: [https://ideavault-client-kmh1.vercel.app](https://ideavault-client-kmh1.vercel.app)
 
 ---
 
@@ -165,7 +165,7 @@ npm start
 
 | Resource | URL |
 |---|---|
-| 🌐 **Live Site** | [https://ideavault-client.vercel.app](https://ideavault-client.vercel.app) |
+| 🌐 **Live Site** | [https://ideavault-client-kmh1.vercel.app](https://ideavault-client-kmh1.vercel.app) |
 | 📂 **Client Repository** | [https://github.com/RizviBR0/ideavault-client](https://github.com/RizviBR0/ideavault-client) |
 | 📂 **Server Repository** | [https://github.com/RizviBR0/ideavault-server](https://github.com/RizviBR0/ideavault-server) |
 
